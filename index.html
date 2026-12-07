@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f4c81">
+<title>Gehirnerschütterung · SG DarmMaGie</title>
+<style>
+:root{
+  --bg:#f5f4f0;--card:#ffffff;--ink:#1b1b1f;--muted:#55555f;--line:#cfccc3;
+  --accent:#0f4c81;--accent-ink:#ffffff;--accent-soft:#e3ecf6;
+  --red:#b3121b;--on-red:#ffffff;--red-bg:#fdecec;
+  --amber:#7a5000;--amber-bg:#fff3d6;--green:#1d6b3a;--green-bg:#e6f4ea;
+  --focus:#c25e00;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#131316;--card:#1d1d22;--ink:#ececf0;--muted:#b0b0ba;--line:#4a4a54;
+  --accent:#78b2e6;--accent-ink:#0b1b2b;--accent-soft:#1c2a38;
+  --red:#ff8a8a;--on-red:#2a0004;--red-bg:#3b1618;
+  --amber:#f2c46e;--amber-bg:#3a2e13;--green:#74d69e;--green-bg:#133222;
+  --focus:#ffb35c;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:8px;top:-60px;background:var(--card);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:20;font-weight:700}
+.skip:focus{top:8px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
+header.top{background:var(--accent);color:var(--accent-ink);padding:12px 0 10px}
+header .club{font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem}
+header .ttl{font-weight:700;font-size:1.1rem;line-height:1.3;margin:0}
+.sos{display:flex;align-items:center;gap:10px;padding-top:10px;font-size:.9rem;color:var(--muted)}
+.sosbtn{display:inline-flex;align-items:center;min-height:44px;background:var(--red);color:var(--on-red);font-weight:800;text-decoration:none;padding:0 16px;border-radius:999px;white-space:nowrap}
+main{padding-top:4px;padding-bottom:24px}
+main:focus{outline:none}
+h2{font-size:1.3rem;margin:14px 0 6px;line-height:1.3}
+h2:focus{outline:none}
+h3{font-size:1.05rem;margin:14px 0 6px}
+p{margin:6px 0}
+.small{font-size:.9rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card.red{background:var(--red-bg);border-color:var(--red)}
+.card.amber{background:var(--amber-bg);border-color:var(--amber)}
+.card.green{background:var(--green-bg);border-color:var(--green)}
+.card.red h2,.card.red h3{color:var(--red)}
+.card.amber h2,.card.amber h3{color:var(--amber)}
+.card.green h2,.card.green h3{color:var(--green)}
+ul{margin:6px 0;padding-left:20px}
+li{margin:3px 0}
+.btn{display:block;width:100%;min-height:48px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;text-align:left;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.alarm{background:var(--red);color:var(--on-red)}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn.danger{background:transparent;color:var(--red);border:2px solid var(--red)}
+.btn + .btn{margin-top:10px}
+.btn .sub{display:block;font-weight:400;font-size:.88rem;margin-top:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row .btn{flex:1 1 200px;margin-top:0}
+.back{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;min-height:44px;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;font-weight:600;margin-bottom:8px}
+/* Auswahl-Kacheln */
+.items{display:grid;gap:8px}
+.items.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;min-width:0;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px}
+.item:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.red .item:has(input:checked){border-color:var(--red);background:var(--red-bg)}
+.item label{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;cursor:pointer;font-weight:600}
+.item label span{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.items.grid label{font-size:.95rem;padding:8px 10px;gap:8px}
+.item input{width:22px;height:22px;margin:0;flex:0 0 22px;accent-color:var(--accent)}
+.red .item label span{min-width:0;overflow-wrap:break-word;hyphens:auto}
+.items.grid label{font-size:.95rem;padding:8px 10px;gap:8px}
+.item input{accent-color:var(--red)}
+.info{width:44px;height:44px;margin-right:4px;border-radius:50%;border:0;background:transparent;color:var(--accent);cursor:pointer;display:grid;place-items:center}
+.info span{display:grid;place-items:center;width:26px;height:26px;border:2px solid currentColor;border-radius:50%;font:italic 700 15px/1 Georgia,serif}
+.info[aria-expanded=true] span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.detail{grid-column:1/-1;margin:0;padding:0 12px 10px 44px;font-size:.92rem;color:var(--muted)}
+/* Segment-Auswahl */
+.q{padding:10px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.q legend,.sym legend{float:left;margin:12px 0 0;font-weight:600}
+.q .info,.sym .info{float:right}
+.q .detail,.sym .detail{clear:both}
+.seg{display:flex;gap:6px;margin-top:6px;clear:both}
+.seg label{flex:1 1 0;min-width:0;position:relative}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;text-align:center;border:2px solid var(--line);border-radius:10px;font-weight:600;user-select:none}
+.seg input:checked + span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg input:focus-visible + span{outline:3px solid var(--focus);outline-offset:2px}
+.sym{padding:8px 0;border-top:1px solid var(--line)}
+.sym:first-child{border-top:0}
+.scale .seg{gap:4px}
+input[type=date]{font:inherit;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+.radio{display:flex;gap:10px;align-items:center;min-height:48px;padding:6px 0;border-top:1px solid var(--line);cursor:pointer}
+.radio:first-of-type{border-top:0}
+.radio input{width:22px;height:22px;margin:0;flex:0 0 22px;accent-color:var(--accent)}
+/* Fortschritt */
+.progress{display:flex;gap:6px;margin:8px 0 2px}
+.progress span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.progress span.done{background:var(--accent)}
+.stagebar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0 4px}
+.stagebar span{height:8px;border-radius:4px;background:var(--line)}
+.stagebar span.done{background:var(--green)}
+.stagebar span.now{background:var(--accent)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:600}
+textarea.copy{width:100%;min-height:150px;font:15px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;border-top:0}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.alertbar:empty{display:none}
+.alertbar{position:sticky;top:0;z-index:5;margin:8px -16px 0;padding:12px 16px;background:var(--red);color:var(--on-red);font-weight:700}
+.alertbar a{color:var(--on-red)}
+footer{padding:12px 16px 36px;font-size:.88rem;color:var(--muted)}
+a{color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app" id="skip">Zum Inhalt springen</a>
+<header class="top"><div class="wrap">
+  <div class="club">SG DarmMaGie</div>
+  <h1 class="ttl">Gehirnerschütterung – erkennen und sicher zurückkehren</h1>
+</div></header>
+<aside class="wrap sos" aria-label="Notruf"><a class="sosbtn" href="tel:112">Notruf 112</a><span>Bei Warnzeichen sofort anrufen.</span></aside>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer class="wrap" id="foot"></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= Inhalte: [Stichwort, Erklärung] ================= */
+var VERSION = 'Stand 11/2026';
+var KEY = 'sgdm-gehirnerschuetterung-v1';
+var CRT6_DE = 'https://www.sports-neuroscience.uzh.ch/dam/jcr:c70af442-02b3-4757-a311-b03b07264223/CRT6_de.pdf';
+
+var RED_ACUTE = [
+  ['Bewusstlos','Auch nur kurz bewusstlos – oder es ist nicht sicher, ob sie bewusstlos war.'],
+  ['Krampfanfall','Krampfanfall, Zuckungen oder eine steife, verkrampfte Haltung nach dem Aufprall.'],
+  ['Nackenschmerz','Nackenschmerzen oder Druckschmerz am Nacken. Spielerin nicht bewegen.'],
+  ['Arme/Beine taub','Schwäche, Taubheit, Kribbeln oder Brennen in Armen oder Beinen.'],
+  ['Doppelbilder','Doppelbilder oder Sehverlust.'],
+  ['Kaum wach','Wird zunehmend benommen, ist schwer wach zu halten.'],
+  ['Zunehmend verwirrt','Zunehmende Verwirrtheit, Unruhe oder Aggressivität.'],
+  ['Starker Kopfschmerz','Starke oder zunehmende Kopfschmerzen.'],
+  ['Mehrfach erbrochen','Wiederholtes Erbrechen.'],
+  ['Sprachstörung','Verwaschene Sprache oder versteht nicht, was gesagt wird.'],
+  ['Flüssigkeit aus Nase/Ohr','Klare Flüssigkeit oder Blut aus Nase oder Ohren, plötzlicher Hörverlust.'],
+  ['Schädel verformt','Sichtbare Verformung des Schädels oder Verdacht auf Schädelbruch.']
+];
+var URGENT_ACUTE = [
+  ['Erinnerungslücke','Erinnert sich nicht an die Zeit kurz vor oder nach dem Aufprall.'],
+  ['Blutverdünner','Nimmt Blutverdünner ein oder hat eine bekannte Gerinnungsstörung.'],
+  ['Hirn-OP früher','Wurde früher am Gehirn operiert.'],
+  ['Alkohol/Drogen','Steht unter Alkohol- oder Drogeneinfluss.']
+];
+var SIGNS = [
+  ['Liegt regungslos','Liegt nach dem Kontakt länger als 5 Sekunden regungslos am Boden.'],
+  ['Steht langsam auf','Steht verzögert oder mühsam auf.'],
+  ['Wackelig','Unsicher auf den Beinen, Gleichgewichtsprobleme, stolpert, wirkt unkoordiniert.'],
+  ['Leerer Blick','Benommener, leerer oder starrer Blick.'],
+  ['Desorientiert','Verwirrt, reagiert langsam oder unpassend.'],
+  ['Hält sich den Kopf','Greift sich an den Kopf oder hält ihn fest.'],
+  ['Einmal erbrochen',''],
+  ['Gesichtsverletzung','Verletzung im Gesicht nach Kopfkontakt.'],
+  ['Emotional/gereizt','Emotionaler oder gereizter als sonst.'],
+  ['„Nicht wie sonst“','Mitspielerinnen, Trainer:innen oder Zuschauende haben Bedenken.']
+];
+var SYMPTOMS = [
+  'Kopfschmerzen','Druck im Kopf','Nackenschmerzen','Übelkeit','Schwindel',
+  'Verschwommenes Sehen','Gleichgewicht','Lichtempfindlich','Lärmempfindlich',
+  'Verlangsamt','Wie im Nebel','„Stimmt was nicht“',
+  'Konzentration','Erinnerung','Müdigkeit',
+  'Verwirrtheit','Schläfrigkeit','Emotionaler','Reizbarer',
+  'Traurigkeit','Nervosität','Einschlafprobleme'
+];
+var SYMPTOM_INFO = {
+  3:'Übelkeit oder Erbrechen',4:'Schwindel oder Benommenheit',6:'Gleichgewichtsprobleme',
+  9:'Gefühl, verlangsamt zu sein',10:'Gefühl, „benebelt“ zu sein',11:'„Irgendetwas stimmt nicht mit mir“',
+  12:'Schwierigkeiten, sich zu konzentrieren',13:'Schwierigkeiten, sich zu erinnern',14:'Erschöpfung oder wenig Energie',
+  17:'Emotionaler als gewohnt',18:'Reizbarer als gewohnt',20:'Nervös oder ängstlich',21:'Schwierigkeiten einzuschlafen (wenn zutreffend)'
+};
+var QUESTIONS = [
+  ['Wo sind wir heute?','Spiel- oder Trainingsort.'],
+  ['Welche Halbzeit?','Im Training stattdessen: „Was haben wir direkt vor der Verletzung gemacht?“'],
+  ['Wer hat zuletzt gepunktet?','In diesem Spiel.'],
+  ['Letzter Gegner?','„Gegen wen habt ihr zuletzt gespielt?“'],
+  ['Letztes Spiel gewonnen?','„Hat euer Team das letzte Spiel gewonnen?“']
+];
+var RED_DAILY = [
+  ['Starker Kopfschmerz','Starke oder zunehmende Kopfschmerzen.'],
+  ['Mehrfach erbrochen','Wiederholtes Erbrechen.'],
+  ['Kaum wach','Zunehmende Schläfrigkeit, schwer wach zu halten.'],
+  ['Zunehmend verwirrt','Zunehmende Verwirrtheit, Unruhe oder Aggressivität.'],
+  ['Krampfanfall',''],
+  ['Arme/Beine taub','Schwäche, Taubheit oder Kribbeln in Armen oder Beinen.'],
+  ['Doppelbilder','Doppelbilder oder Sehverlust.'],
+  ['Sprachstörung','Verwaschene Sprache.'],
+  ['Flüssigkeit aus Nase/Ohr','Klare Flüssigkeit oder Blut aus Nase oder Ohren.']
+];
+var PRIORS = {
+  none:   {label:'Keine', contactMin:0, notes:[]},
+  old:    {label:'Eine, vor mehr als 3 Monaten', contactMin:0,
+           notes:['Zweite Gehirnerschütterung innerhalb von 12 Monaten: Vor der Rückkehr ist eine Abklärung durch in Gehirnerschütterungen erfahrene Ärzt:innen erforderlich (World Rugby).']},
+  recent: {label:'Eine, innerhalb der letzten 3 Monate', contactMin:42,
+           notes:['Zwei Gehirnerschütterungen innerhalb von 3 Monaten: mindestens 6 Wochen kein Kontakttraining und fachärztliche Vorstellung (Rugby Deutschland).',
+                  'Vor der Rückkehr ist eine Abklärung durch in Gehirnerschütterungen erfahrene Ärzt:innen erforderlich (World Rugby).']},
+  multi:  {label:'Zwei oder mehr', contactMin:90,
+           notes:['Drei Gehirnerschütterungen innerhalb eines Jahres: mindestens 3 Monate Kontaktpause, Vorstellung möglichst in einem Concussion-Zentrum (Rugby Deutschland).',
+                  'Vor der Rückkehr ist eine Abklärung durch in Gehirnerschütterungen erfahrene Ärzt:innen erforderlich (World Rugby).']}
+};
+var REACT = {
+  none:  'Keine Zunahme',
+  mild:  'Leicht und kurz (max. 2 Punkte, unter 1 Std.)',
+  strong:'Deutlich oder länger anhaltend',
+  na:    'Keine Aktivität'
+};
+var STAGES = [
+  {name:'Ruhe', short:'Ruhe, Schlaf, reizarme Umgebung', no:'Sport, Training, Alkohol, Autofahren',
+   yes:['Körperliche und geistige Ruhe; Schlafen ist ausdrücklich erlaubt','Reizarme, abgedunkelte Umgebung'],
+   not:['Sport und Training jeder Art','Alkohol, Drogen und nicht verordnete Medikamente','Autofahren','Bildschirm (Handy, PC, TV) so weit wie möglich meiden'],
+   rule:'Nicht allein bleiben – eine verantwortliche Person sollte erreichbar und in der Nähe sein.'},
+  {name:'Alltag', short:'Alltagsaktivitäten, ruhiges Gehen, Bildschirm in kurzen Etappen', no:'Training, Sport, Alkohol, Autofahren',
+   yes:['Normale Alltagsaktivitäten, die die Beschwerden nicht deutlich verstärken','Ruhiges Gehen','Lesen, Arbeit und Bildschirm in kurzen Etappen mit Pausen'],
+   not:['Training und Sport','Alkohol','Autofahren, bis du beschwerdefrei bist bzw. ärztlich freigegeben wurdest'],
+   rule:'Leichte, kurze Zunahme der Beschwerden ist in Ordnung (höchstens 2 Punkte, unter 1 Stunde). Bei stärkerer Zunahme: Pause und am nächsten Tag erneut versuchen.'},
+  {name:'Leichtes Ausdauertraining', short:'Ergometer oder zügiges Gehen, Puls bis ca. 125/min', no:'Laufen mit Stoßbelastung, Krafttraining, Mannschaftstraining, Kontakt',
+   yes:['Ergometer oder zügiges Gehen, ohne Stoßbelastung','Puls bis ca. 125/min – Unterhalten muss möglich sein','Dauer und Intensität langsam steigern'],
+   not:['Laufen mit Sprüngen oder Stoßbelastung','Krafttraining','Mannschaftstraining','Jeder Kontakt'],
+   rule:'Leichte, kurze Zunahme der Beschwerden ist in Ordnung (höchstens 2 Punkte, unter 1 Stunde). Bei stärkerer Zunahme: Training beenden, am nächsten Tag erneut versuchen.'},
+  {name:'Individuelles rugbyspezifisches Training', short:'Lauf- und Intervalltraining, Richtungswechsel, leichte Technik – allein, abseits des Teams', no:'Mannschaftstraining, Krafttraining mit Gewichten, jedes Kopfkontaktrisiko',
+   yes:['Lauftraining, Intervalle, Richtungswechsel','Leichte Technik allein oder zu zweit (z. B. Passen)','Abseits des Mannschaftstrainings'],
+   not:['Mannschaftstraining','Krafttraining mit Zusatzgewichten','Jede Übung mit Risiko eines Kopfkontakts'],
+   rule:'Leichte, kurze Zunahme der Beschwerden ist in Ordnung (höchstens 2 Punkte, unter 1 Stunde). Bei stärkerer Zunahme: Training beenden, am nächsten Tag erneut versuchen.'},
+  {name:'Mannschaftstraining ohne Kontakt', short:'Mannschaftstraining ohne Kontakt, progressives Krafttraining', no:'Tackles, Rucks, Gedränge, jeglicher Körperkontakt, Spiel',
+   yes:['Teilnahme am Mannschaftstraining ohne Kontakt (Passen, Fangen, komplexere Drills)','Progressives Krafttraining'],
+   not:['Tackles, Rucks, Maul, Gedränge, Heben in der Gasse – jeglicher Körperkontakt','Spiel'],
+   rule:'Ab dieser Stufe nur bei vollständiger Beschwerdefreiheit. Treten Beschwerden auf: zurück auf Stufe 3.'},
+  {name:'Kontakttraining', short:'Normales Training inklusive Kontakt', no:'Spiel',
+   yes:['Normales Mannschaftstraining inklusive Kontakt'],
+   not:['Spiel'],
+   rule:'Nur nach ärztlicher Abklärung, nach mindestens 14 beschwerdefreien Tagen und nach voller Rückkehr in Arbeit, Studium oder Schule. Treten Beschwerden auf: zurück auf Stufe 3.'},
+  {name:'Spiel', short:'Rückkehr in den Spielbetrieb', no:'–',
+   yes:['Rückkehr in den Spielbetrieb'],
+   not:[],
+   rule:'Bei erneuten Beschwerden sofort stoppen und ärztlich abklären lassen.'}
+];
+
+/* ================= Datum ================= */
+function pad(n){return (n<10?'0':'')+n;}
+function todayISO(){var t=new Date();return t.getFullYear()+'-'+pad(t.getMonth()+1)+'-'+pad(t.getDate());}
+function utc(iso){var p=iso.split('-').map(Number);return Date.UTC(p[0],p[1]-1,p[2]);}
+function dayDiff(a,b){return Math.round((utc(b)-utc(a))/864e5);}
+function addDays(iso,n){var d=new Date(utc(iso)+n*864e5);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+var WD=['So','Mo','Di','Mi','Do','Fr','Sa'];
+function fmt(iso){var d=new Date(utc(iso));return WD[d.getUTCDay()]+', '+pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.'+d.getUTCFullYear();}
+function fmtShort(iso){var d=new Date(utc(iso));return pad(d.getUTCDate())+'.'+pad(d.getUTCMonth()+1)+'.';}
+function nowStamp(){var t=new Date();return pad(t.getDate())+'.'+pad(t.getMonth()+1)+'.'+t.getFullYear()+', '+pad(t.getHours())+':'+pad(t.getMinutes())+' Uhr';}
+
+/* ================= Stufenlogik (unverändert) ================= */
+function sum(a){var s=0;for(var i=0;i<a.length;i++)s+=(+a[i]||0);return s;}
+function minDays(priors){
+  var p=PRIORS[priors]||PRIORS.none;
+  var m=[0,1,2,8,15,Math.max(18,p.contactMin),0];
+  m[6]=Math.max(21,m[5]+3);
+  return m;
+}
+function compute(st){
+  var md=minDays(st.priors);
+  var stage=0, entered=0, sfSince=null, prev=null, rows=[];
+  var list=st.entries.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+  list.forEach(function(e){
+    var d=dayDiff(st.injury,e.date), total=sum(e.s), sf=(total===0 && !e.red);
+    if(sf){ if(sfSince===null) sfSince=d; } else sfSince=null;
+    var note='hold';
+    if(e.red){ note='red'; }
+    else if(stage>=4 && !sf){ stage=3; entered=d; note='back'; }
+    else if(stage>=1 && stage<=3 && e.react==='strong'){ note='pause'; }
+    else {
+      var worse = prev && !prev.red && total>sum(prev.s);
+      var next=stage+1;
+      if(next<=6 && d>=md[next] && d-entered>=1){
+        var ok=true;
+        if(next>=2 && next<=3 && worse) ok=false;
+        if(next>=4 && !(sfSince!==null && d-sfSince>=1)) ok=false;
+        if(next>=5 && !(sfSince!==null && d-sfSince>=14)) ok=false;
+        if(next>=5 && !(e.clear && e.work)) ok=false;
+        if(ok){ stage=next; entered=d; note='up'; }
+        else if(worse && next<=3) note='worse';
+      }
+    }
+    rows.push({date:e.date,d:d,total:total,count:e.s.filter(function(v){return +v>0;}).length,stage:stage,note:note,red:!!e.red,entry:e});
+    prev=e;
+  });
+  return {stage:stage,entered:entered,sfSince:sfSince,md:md,rows:rows,last:list.length?list[list.length-1]:null};
+}
+function nextStep(st,c){
+  var next=c.stage+1;
+  if(next>6) return null;
+  var day=Math.max(c.md[next],c.entered+1), cond=[];
+  if(next===1) cond.push('24 Stunden Ruhe sind vorbei');
+  if(next===2||next===3) cond.push('Die Beschwerden nehmen bei der aktuellen Stufe nicht deutlich zu und werden nicht stärker');
+  if(next>=4){
+    cond.push(next===4?'Seit mindestens 24 Stunden vollständig beschwerdefrei':'Weiterhin vollständig beschwerdefrei');
+    day=Math.max(day,(c.sfSince!==null?c.sfSince:Math.max(dayDiff(st.injury,todayISO()),c.entered))+1);
+  }
+  if(next===5){
+    cond.push('Seit mindestens 14 Tagen beschwerdefrei');
+    cond.push('Ärztlich abgeklärt, Freigabe für Kontakttraining');
+    cond.push('Arbeit, Studium oder Schule wieder voll aufgenommen');
+    if(c.sfSince!==null) day=Math.max(day,c.sfSince+14);
+  }
+  return {stage:next,date:addDays(st.injury,day),cond:cond,sfKnown:c.sfSince!==null};
+}
+
+/* ================= Speicher ================= */
+var storageOk=true;
+function load(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):null;}catch(e){storageOk=false;return null;}}
+function save(st){try{localStorage.setItem(KEY,JSON.stringify(st));return true;}catch(e){storageOk=false;return false;}}
+function wipe(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+if(typeof module!=='undefined' && module.exports){module.exports={compute:compute,nextStep:nextStep,minDays:minDays,addDays:addDays,dayDiff:dayDiff};}
+if(typeof document==='undefined') return;
+
+/* ================= UI-Helfer ================= */
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ul(items){return items.length?'<ul>'+items.map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul>':'';}
+function infoBtn(id,label){
+  return '<button type="button" class="info" aria-expanded="false" aria-controls="'+id+'" aria-label="Erklärung zu '+esc(label)+'"><span aria-hidden="true">i</span></button>';
+}
+function item(group,i,label,detail,checked){
+  var id=group+'-'+i;
+  var h='<div class="item"><label for="'+id+'"><input type="checkbox" id="'+id+'" data-g="'+group+'" data-i="'+i+'"'+(checked?' checked':'')+'><span>'+esc(label)+'</span></label>';
+  if(detail) h+=infoBtn(id+'-d',label)+'<p class="detail" id="'+id+'-d" hidden>'+esc(detail)+'</p>';
+  return h+'</div>';
+}
+function group(name,items,legend,opts){
+  opts=opts||{};
+  var state=opts.state||{};
+  return '<fieldset class="'+(opts.cls||'')+'"><legend>'+esc(legend)+'</legend><div class="items'+(opts.grid?' grid':'')+'">'+
+    items.map(function(it,i){return item(name,i,it[0],it[1],state[i]);}).join('')+'</div></fieldset>';
+}
+var toastTimer;
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('on');t.textContent='';},2500);}
+function copyBox(id,text,label){
+  return '<label class="sr-only" for="'+id+'">'+esc(label)+'</label>'+
+    '<textarea class="copy" id="'+id+'" readonly>'+esc(text)+'</textarea>'+
+    '<button type="button" class="btn primary" data-copy="'+id+'" style="margin-top:8px">Text kopieren</button>';
+}
+function doCopy(id){
+  var ta=document.getElementById(id); if(!ta) return;
+  var text=ta.value;
+  function fallback(){ta.focus();ta.select();ta.setSelectionRange(0,text.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}toast(ok?'Text kopiert':'Bitte Text markieren und kopieren');}
+  if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(text).then(function(){toast('Text kopiert');},fallback);}
+  else fallback();
+}
+function backBtn(target,label,act){
+  return '<button type="button" class="back" '+(act?'data-act="'+act+'"':'data-go="'+target+'"')+'>← '+esc(label||'Zurück')+'</button>';
+}
+
+/* ================= Startseite ================= */
+function viewHome(){
+  var st=load();
+  return ''+
+  '<h2 tabindex="-1">Was möchtest du tun?</h2>'+
+  '<button type="button" class="btn primary" data-act="startAcute">Akut-Check<span class="sub">Am Spielfeldrand, nach einem Schlag. Speichert nichts.</span></button>'+
+  '<button type="button" class="btn ghost" data-go="'+(st?'dash':'setup')+'">Mein Verlauf<span class="sub">'+(st?'Weiter mit deinem Stufenplan':'Nach einer Gehirnerschütterung – nur auf deinem Handy')+'</span></button>'+
+  '<button type="button" class="btn ghost" data-go="info">Wissenswertes &amp; Datenschutz</button>'+
+  '<div class="card amber"><h3>Im Zweifel: raus!</h3>'+
+  '<p>Bei Verdacht sofort raus. Heute kein Wiedereinstieg – auch wenn es besser geht.</p>'+
+  '<p class="small">Kein Diagnoseinstrument. Ersetzt keine ärztliche Untersuchung.</p></div>';
+}
+
+/* ================= Akut-Check als Schrittfolge ================= */
+var STEPS=[
+  {key:'red', title:'Warnzeichen', legend:'Liegt eines davon vor? Dann sofort 112.', items:RED_ACUTE, cls:'red'},
+  {key:'urg', title:'Risikofaktoren', legend:'Trifft etwas zu? Dann heute noch ärztlich abklären.', items:URGENT_ACUTE},
+  {key:'sig', title:'Sichtbare Zeichen', legend:'Was beobachtest du?', items:SIGNS},
+  {key:'sym', title:'Beschwerden', legend:'Was spürt sie? Nachfragen.', items:SYMPTOMS.map(function(s){return [s,''];}), grid:true},
+  {key:'q',   title:'Orientierung', legend:'Fragen stellen. Eine falsche Antwort reicht für einen Verdacht.'}
+];
+var acute;
+function resetAcute(){acute={started:true,red:{},urg:{},sig:{},sym:{},q:{}};}
+resetAcute(); acute.started=false;
+function countTrue(o){var n=0;for(var k in o) if(o[k]) n++;return n;}
+function wrongCount(){var n=0;for(var k in acute.q) if(acute.q[k]==='falsch') n++;return n;}
+function suspicion(){return countTrue(acute.urg)+countTrue(acute.sig)+countTrue(acute.sym)+wrongCount()>0;}
+
+function viewAcute(n){
+  var s=STEPS[n], last=n===STEPS.length-1;
+  var prog='<div class="progress" aria-hidden="true">'+STEPS.map(function(_,i){return '<span class="'+(i<=n?'done':'')+'"></span>';}).join('')+'</div>';
+  var body;
+  if(s.key==='q'){
+    body='<fieldset><legend>'+esc(s.legend)+'</legend>'+QUESTIONS.map(function(q,i){
+      var id='q'+i;
+      return '<fieldset class="q"><legend>'+esc(q[0])+'</legend>'+infoBtn(id+'-d',q[0])+
+        '<p class="detail" id="'+id+'-d" hidden style="padding-left:0">'+esc(q[1])+'</p>'+
+        '<div class="seg">'+[['richtig','richtig'],['falsch','falsch'],['nicht gefragt','–']].map(function(v){
+          return '<label><input type="radio" name="'+id+'" value="'+v[0]+'" data-q="'+i+'"'+(acute.q[i]===v[0]?' checked':'')+(v[1]==='–'?' aria-label="nicht gefragt"':'')+'><span aria-hidden="'+(v[1]==='–')+'">'+v[1]+'</span></label>';
+        }).join('')+'</div></fieldset>';
+    }).join('')+'</fieldset>';
+  } else {
+    body=group(s.key,s.items,s.legend,{cls:s.cls,grid:s.grid,state:acute[s.key]});
+  }
+  return ''+
+  (n===0?'<div class="alertbar" id="alertbar" role="alert"></div>':'')+
+  (n===0?backBtn('home','Startseite'):backBtn(null,'Zurück','prev'))+
+  '<p class="small" style="margin-bottom:0">Akut-Check · Schritt '+(n+1)+' von '+STEPS.length+'</p>'+prog+
+  '<h2 tabindex="-1">'+esc(s.title)+'</h2>'+
+  (n===0?'<p class="small">Erste Hilfe geht vor. Bei Nackenschmerz nicht bewegen, Kopfschutz nicht abnehmen.</p>':'')+
+  '<div class="card">'+body+'</div>'+
+  '<button type="button" class="btn primary" id="nextBtn" data-act="'+(last?'evalAcute':'next')+'"></button>'+
+  (n>0&&!last?'<button type="button" class="btn ghost" id="earlyBtn" data-act="evalAcute" hidden>Verdacht besteht – direkt zum Ergebnis</button>':'');
+}
+function updateStep(){
+  var n=acute.step, s=STEPS[n], btn=document.getElementById('nextBtn'); if(!btn) return;
+  var bar=document.getElementById('alertbar'), early=document.getElementById('earlyBtn');
+  if(n===0){
+    var red=countTrue(acute.red)>0;
+    btn.textContent=red?'Notfall: 112 – Maßnahmen anzeigen':'Keins davon – weiter';
+    btn.className='btn '+(red?'alarm':'primary');
+    btn.dataset.act=red?'evalAcute':'next';
+    if(bar){var t=red?'Warnzeichen! Jetzt 112 anrufen.':'';if(bar.textContent!==t) bar.innerHTML=red?'Warnzeichen! <a href="tel:112">Jetzt 112 anrufen.</a>':'';}
+  } else if(n===STEPS.length-1){
+    btn.textContent='Auswerten';
+  } else {
+    btn.textContent=countTrue(acute[s.key])>0?'Weiter':'Keins davon – weiter';
+    if(early) early.hidden=!suspicion();
+  }
+}
+function viewAcuteResult(){
+  var red=countTrue(acute.red), urg=countTrue(acute.urg);
+  var t=todayISO(), stamp=nowStamp(), earliest=fmt(addDays(t,21)), html='', text;
+  var careList=['Heute kein weiterer Einsatz – auch wenn es besser geht','Nicht allein lassen, nicht allein nach Hause schicken','Ruhige, abgedunkelte Umgebung; kein Handy, keine laute Musik','Kühlende Kompresse an Stirn oder Nacken möglich','Nichts essen, nur wenig klare Flüssigkeit','Kein Alkohol, keine Drogen, keine nicht verordneten Medikamente','Nicht Auto fahren','Keine unnötigen Fragen','Bei Verschlechterung sofort 112'];
+  if(red){
+    html+='<div class="card red"><h2 tabindex="-1">Notfall – sofort 112</h2>'+
+      '<a class="btn alarm" href="tel:112" style="margin:8px 0">112 anrufen</a>'+
+      ul(['Bei der Spielerin bleiben, bis der Rettungsdienst da ist','Bei Nackenschmerz: nicht bewegen, Kopf ruhig halten, Kopfschutz nicht abnehmen','Bewusstlos, atmet: Atemwege freihalten; stabile Seitenlage nur, wenn ausgebildet oder Atmung gefährdet','Nichts zu essen oder zu trinken geben'])+'</div>';
+    text='SG DarmMaGie · Akut-Check · '+stamp+'\nErgebnis: Warnzeichen – Notruf 112 / Notaufnahme.\nHeute kein weiterer Einsatz. Frühester Spieltermin: '+earliest+' (nur nach vollständigem Stufenplan und ärztlicher Abklärung).';
+  } else if(suspicion()){
+    html+='<div class="card amber"><h2 tabindex="-1">Verdacht auf Gehirnerschütterung</h2>'+
+      '<p><strong>Sofort raus – für heute endgültig.</strong></p>'+ul(careList)+'</div>'+
+      '<div class="card"><h3>Ärztliche Abklärung</h3>'+
+      (urg?'<p><strong>Heute noch</strong>: Notaufnahme oder Bereitschaftsdienst <a href="tel:116117">116117</a>.</p>':'<p>Innerhalb von 24 Stunden: Hausarztpraxis oder Bereitschaftsdienst <a href="tel:116117">116117</a>. Bei Verschlechterung 112.</p>')+
+      '</div>'+
+      '<div class="card"><h3>Wie geht es weiter?</h3><p>Die Spielerin startet auf <strong>ihrem eigenen Handy</strong> „Mein Verlauf“. Frühester Spieltermin: <strong>'+esc(earliest)+'</strong>.</p></div>';
+    text='SG DarmMaGie · Akut-Check · '+stamp+'\nErgebnis: Verdacht auf Gehirnerschütterung.\n→ Heute kein weiterer Einsatz in Training oder Spiel.\n→ Ärztliche Abklärung '+(urg?'heute noch':'innerhalb von 24 Std.')+'.\n→ Wiedereinstieg nur über den Stufenplan („Mein Verlauf“).\n→ Frühester Spieltermin: '+earliest+'.';
+  } else {
+    html+='<div class="card green"><h2 tabindex="-1">Aktuell keine Hinweise</h2>'+
+      ul(['Beschwerden können verzögert auftreten (24–48 Std.)','Weiter beobachten, bei Auffälligkeiten erneut prüfen','Im Zweifel: raus'])+'</div>';
+    text='SG DarmMaGie · Akut-Check · '+stamp+'\nErgebnis: Aktuell keine Hinweise auf eine Gehirnerschütterung.\nWeiter beobachten (24–48 Std.); bei neuen Beschwerden erneut prüfen.';
+  }
+  html+='<h3>Ergebnis zum Teilen</h3><p class="small">Nur das Ergebnis – keine Namen, keine Beschwerden.</p>'+copyBox('acuteText',text,'Ergebnistext zum Kopieren');
+  html+='<div class="row"><button type="button" class="btn ghost" data-act="startAcute">Neuer Check</button><button type="button" class="btn ghost" data-go="home">Startseite</button></div>';
+  return html;
+}
+
+/* ================= Verlauf ================= */
+function viewSetup(){
+  if(!storageOk){return backBtn('home')+'<div class="card red"><h2 tabindex="-1">Speichern nicht möglich</h2><p>Dein Browser erlaubt kein lokales Speichern (z. B. privater Modus). Öffne die Seite in einem normalen Browserfenster.</p></div>';}
+  var pri=Object.keys(PRIORS).map(function(k,i){
+    return '<label class="radio"><input type="radio" name="pri" value="'+k+'"'+(i===0?' checked':'')+'><span>'+esc(PRIORS[k].label)+'</span></label>';
+  }).join('');
+  return ''+
+  backBtn('home')+
+  '<h2 tabindex="-1">Verlauf starten</h2>'+
+  '<p class="small">Nur auf deinem eigenen Handy. Alles bleibt in diesem Browser – niemand sonst kann es abrufen. Keine Namen, keine Kontaktdaten.</p>'+
+  '<div class="card"><label for="inj"><strong>Datum der Verletzung</strong></label><input type="date" id="inj" value="'+todayISO()+'" max="'+todayISO()+'" style="margin-top:8px"></div>'+
+  '<div class="card"><fieldset><legend>Weitere Gehirnerschütterungen in den letzten 12 Monaten (ohne die aktuelle)?</legend>'+pri+'</fieldset></div>'+
+  '<button type="button" class="btn primary" data-act="startV">Verlauf starten</button>';
+}
+function stageCard(st,c){
+  var s=STAGES[c.stage], t=todayISO(), d=dayDiff(st.injury,t), nx=nextStep(st,c);
+  var bar='<div class="stagebar" aria-hidden="true">'+STAGES.map(function(_,i){return '<span class="'+(i<c.stage?'done':i===c.stage?'now':'')+'"></span>';}).join('')+'</div>';
+  var h='<div class="card"><p class="small" style="margin:0">Tag '+d+' nach der Verletzung · '+esc(fmt(t))+'</p>'+
+    '<h3 style="margin-top:4px;font-size:1.2rem">Stufe '+c.stage+' von 6: '+esc(s.name)+'</h3>'+bar+
+    '<h4 style="margin:12px 0 4px">Erlaubt</h4>'+ul(s.yes)+(s.not.length?'<h4 style="margin:12px 0 4px">Nicht erlaubt</h4>'+ul(s.not):'')+
+    '<p class="small">'+esc(s.rule)+'</p></div>';
+  h+='<div class="card"><dl class="kv">';
+  if(nx){h+='<dt>Nächste Stufe</dt><dd>'+nx.stage+': '+esc(STAGES[nx.stage].name)+'</dd><dt>Frühestens</dt><dd>'+esc(fmt(nx.date))+(nx.stage>=4&&!nx.sfKnown?' – sobald beschwerdefrei':'')+'</dd>';}
+  h+='<dt>Frühestes Spiel</dt><dd>'+esc(fmt(addDays(st.injury,c.md[6])))+'</dd></dl>';
+  if(nx){h+='<h4 style="margin:12px 0 4px">Voraussetzungen für Stufe '+nx.stage+'</h4>'+ul(nx.cond);}
+  h+='<p class="small">Alle Termine sind Mindestfristen. Jede Stufe dauert mindestens 24 Stunden. Viele Spielerinnen brauchen länger – das ist normal.</p></div>';
+  return h;
+}
+function statusText(st,c){
+  var s=STAGES[c.stage], t=todayISO(), nx=nextStep(st,c);
+  var lines=['SG DarmMaGie · Gehirnerschütterung · Stand '+fmt(t),
+    'Tag '+dayDiff(st.injury,t)+' nach der Verletzung',
+    'Aktuelle Stufe '+c.stage+' von 6: '+s.name,
+    'Erlaubt: '+s.short,
+    'Nicht erlaubt: '+s.no];
+  if(nx) lines.push('Nächste Stufe ('+STAGES[nx.stage].name+') frühestens: '+fmt(nx.date)+(nx.stage>=4&&!nx.sfKnown?', sobald beschwerdefrei':'')+' – nur wenn die Voraussetzungen erfüllt sind');
+  lines.push('Frühester Spieltermin: '+fmt(addDays(st.injury,c.md[6])));
+  return lines.join('\n');
+}
+function diaryText(st,c){
+  var lines=['Verlauf Gehirnerschütterung – persönliche Aufzeichnung','Verletzung: '+fmt(st.injury)+' · Weitere in 12 Monaten: '+PRIORS[st.priors].label,''];
+  c.rows.forEach(function(r){
+    var e=r.entry, parts=[];
+    e.s.forEach(function(v,i){if(+v>0) parts.push((SYMPTOM_INFO[i]||SYMPTOMS[i])+' '+v);});
+    lines.push(fmtShort(r.date)+' (Tag '+r.d+') · Stufe '+r.stage+' · '+r.count+' Beschwerden, Summe '+r.total+'/132'+(e.red?' · WARNZEICHEN':'')+(e.react&&e.react!=='na'?' · Belastung: '+REACT[e.react]:''));
+    if(parts.length) lines.push('   '+parts.join(', '));
+  });
+  lines.push('','Skala je Beschwerde 0 (keine) bis 6 (sehr stark).');
+  return lines.join('\n');
+}
+function viewDash(){
+  var st=load(); if(!st) return viewSetup();
+  var c=compute(st), t=todayISO(), last=c.rows.length?c.rows[c.rows.length-1]:null, h=backBtn('home','Startseite');
+  var d=dayDiff(st.injury,t);
+  h+='<h2 tabindex="-1">Mein Verlauf</h2>';
+  if(last && last.red){
+    h+='<div class="card red" role="alert"><h3>Warnzeichen angegeben</h3><p><strong>Sofort 112 anrufen oder in die Notaufnahme.</strong></p><a class="btn alarm" href="tel:112">112 anrufen</a></div>';
+  }
+  if(!last || last.date!==t){
+    h+='<div class="card amber"><h3>Heute noch kein Check-in</h3><p class="small">Täglich eintragen – nur so geht der Stufenplan weiter.</p><button type="button" class="btn primary" data-go="checkin">Check-in für heute</button></div>';
+  } else if(last.note==='back'){
+    h+='<div class="card amber"><h3>Zurück auf Stufe 3</h3><p>Es sind wieder Beschwerden aufgetreten. Bleib auf Stufe 3, bis du wieder vollständig beschwerdefrei bist.</p></div>';
+  } else if(last.note==='pause'){
+    h+='<div class="card amber"><h3>Heute pausieren</h3><p>Die Beschwerden haben bei Belastung deutlich zugenommen. Ruhe dich heute aus, morgen erneut auf derselben Stufe.</p></div>';
+  } else if(last.note==='worse'){
+    h+='<div class="card amber"><h3>Beschwerden stärker als zuletzt</h3><p>Bleib heute auf der aktuellen Stufe.</p></div>';
+  } else if(last.note==='up'){
+    h+='<div class="card green"><h3>Neue Stufe erreicht</h3><p>Steigere die Belastung behutsam.</p></div>';
+  }
+  h+=stageCard(st,c);
+  var notes=PRIORS[st.priors].notes.slice();
+  if(d>=14 && last && last.total>0) notes.push('Beschwerden seit mehr als 2 Wochen: fachärztliche Abklärung (z. B. Neurologie oder Sportmedizin) wird empfohlen.');
+  if(notes.length) h+='<div class="card amber"><h3>Wichtig</h3>'+ul(notes)+'</div>';
+  h+='<details class="card"><summary>Im Alltag beachten</summary>'+ul(['Kein Alkohol, bis du beschwerdefrei bist bzw. ärztlich freigegeben wurdest','Autofahren erst nach Beschwerdefreiheit bzw. ärztlicher Freigabe','Bildschirmzeit vor allem in den ersten 48 Stunden reduzieren','Zuerst zurück in Arbeit, Studium oder Schule – dann ins Training','Ehrlich eintragen: Verschwiegene Beschwerden verlängern die Erholung'])+'</details>';
+  h+='<h3>Ergebnis für Trainer:innen</h3><p class="small">Nur Stufe und Termine – keine Beschwerden, keine Namen.</p>'+copyBox('statusText',statusText(st,c),'Ergebnistext für Trainer:innen');
+  if(c.rows.length){
+    h+='<h3 style="margin-top:22px">Mein Tagebuch</h3><div class="card" style="padding:6px 10px"><table><caption class="sr-only">Tagebucheinträge, neueste zuerst</caption><thead><tr><th scope="col">Datum</th><th scope="col">Tag</th><th scope="col">Beschwerden</th><th scope="col">Stufe</th></tr></thead><tbody>'+
+      c.rows.slice().reverse().map(function(r){return '<tr><td>'+esc(fmtShort(r.date))+'</td><td>'+r.d+'</td><td>'+(r.red?'<strong style="color:var(--red)">Warnzeichen</strong> · ':'')+r.count+' (Summe '+r.total+')</td><td>'+r.stage+'</td></tr>';}).join('')+
+      '</tbody></table><p class="small">Eintrag ändern: Check-in mit demselben Datum erneut ausfüllen.</p></div>'+
+      '<details class="card"><summary>Tagebuch als Text für den Arztbesuch</summary><p class="small">Enthält deine Beschwerden. Nur weitergeben, wenn du das möchtest.</p>'+copyBox('diaryText',diaryText(st,c),'Tagebuch als Text')+'</details>';
+  }
+  h+='<div class="row"><button type="button" class="btn ghost" data-go="checkin">Check-in (anderes Datum)</button><button type="button" class="btn danger" data-act="wipe">Verlauf löschen</button></div>';
+  return h;
+}
+function viewCheckin(){
+  var st=load(); if(!st) return viewSetup();
+  var c=compute(st), t=todayISO(), date=t;
+  if(dayDiff(st.injury,t)<0) date=st.injury;
+  var existing=st.entries.filter(function(e){return e.date===date;})[0];
+  var base=existing||c.last||{s:SYMPTOMS.map(function(){return 0;}),clear:false,work:false,react:'na'};
+  var showReact=c.stage>=1;
+  var sym=SYMPTOMS.map(function(n,i){
+    var v=existing?(+existing.s[i]||0):0, info=SYMPTOM_INFO[i], id='s'+i;
+    return '<fieldset class="sym scale"><legend>'+esc(n)+'</legend>'+(info?infoBtn(id+'-d',n):'')+
+      (info?'<p class="detail" id="'+id+'-d" hidden style="padding-left:0">'+esc(info)+'</p>':'')+
+      '<div class="seg">'+[0,1,2,3,4,5,6].map(function(x){return '<label><input type="radio" name="'+id+'" value="'+x+'"'+(x===v?' checked':'')+'><span>'+x+'</span></label>';}).join('')+'</div></fieldset>';
+  }).join('');
+  var react=Object.keys(REACT).map(function(k){
+    var sel=existing?existing.react===k:k==='na';
+    return '<label class="radio"><input type="radio" name="react" value="'+k+'"'+(sel?' checked':'')+'><span>'+esc(REACT[k])+'</span></label>';
+  }).join('');
+  return ''+
+  backBtn('dash')+
+  '<h2 tabindex="-1">Täglicher Check-in</h2>'+
+  '<div class="card"><label for="cdate"><strong>Datum</strong></label><input type="date" id="cdate" value="'+date+'" min="'+st.injury+'" max="'+t+'" style="margin-top:8px"></div>'+
+  '<div class="card">'+group('rd',RED_DAILY,'Warnzeichen? Dann sofort 112.',{cls:'red'})+'</div>'+
+  (showReact?'<div class="card"><fieldset><legend>Wie haben die Beschwerden auf die Aktivitäten deiner Stufe reagiert?</legend>'+react+'</fieldset></div>':'')+
+  '<div class="card"><h3 style="margin-top:0">Beschwerden heute</h3><p class="small" id="scalehint">0 = gar nicht, 6 = sehr stark. Im Vergleich zu deinem Normalzustand.</p>'+sym+'</div>'+
+  '<div class="card"><fieldset><legend>Stand</legend><div class="items">'+
+  '<div class="item"><label for="cclear"><input type="checkbox" id="cclear"'+(base.clear?' checked':'')+'><span>Ärztliche Freigabe für Kontakt</span></label></div>'+
+  '<div class="item"><label for="cwork"><input type="checkbox" id="cwork"'+(base.work?' checked':'')+'><span>Arbeit/Schule wieder voll, ohne Beschwerden</span></label></div>'+
+  '</div></fieldset></div>'+
+  '<button type="button" class="btn primary" data-act="saveC">Speichern</button>';
+}
+
+/* ================= Infos ================= */
+function viewInfo(){
+  function sec(title,items){return '<details class="card"><summary>'+esc(title)+'</summary>'+ul(items)+'</details>';}
+  return ''+
+  backBtn('home')+
+  '<h2 tabindex="-1">Wissenswertes</h2>'+
+  sec('Grundsätze',[
+    'Eine Gehirnerschütterung ist eine Hirnverletzung. Bewusstlosigkeit ist dafür nicht nötig – sie tritt nur in etwa jedem zehnten Fall auf.',
+    'Beschwerden können verzögert auftreten, meist innerhalb von 24–48 Stunden.',
+    '„Erkennen & Entfernen“ ist in Deutschland in allen Alters- und Spielklassen verbindlich.',
+    'Mindestfrist bis zum nächsten Spiel im Amateurbereich: 21 Tage (Verletzungstag = Tag 0). Das ist ein Minimum, kein Regelfall.',
+    'Kopfschutz verhindert keine Gehirnerschütterung.'])+
+  sec('Hinweise für Spielerinnen',[
+    'Frauen haben nach Gehirnerschütterungen im Durchschnitt häufiger stärkere Beschwerden und brauchen länger. Plane mehr als 21 Tage ein.',
+    'Frühe ärztliche Abklärung verbessert die Erholung.',
+    'Wenn du zu Migräne neigst, können sich Beschwerden ähneln. Im Zweifel ärztlich abklären lassen.',
+    'Beschwerden können im Verlauf des Zyklus schwanken. Trage ehrlich ein, wie es dir geht.',
+    'Vorbeugung: Kräftigung von Nacken und Schultern, Aufwärmprogramm World Rugby Activate, saubere Tackle-Technik.'])+
+  sec('Mehrfache Gehirnerschütterungen',[
+    'Zweite Gehirnerschütterung innerhalb von 12 Monaten: Abklärung durch in Gehirnerschütterungen erfahrene Ärzt:innen vor der Rückkehr.',
+    'Zwei innerhalb von 3 Monaten: mindestens 6 Wochen kein Kontakttraining, fachärztliche Vorstellung.',
+    'Drei innerhalb eines Jahres: mindestens 3 Monate Kontaktpause, Concussion-Zentrum empfohlen.'])+
+  sec('Datenschutz',[
+    'Es werden keine Namen, kein Alter und keine Kontaktdaten abgefragt.',
+    'Der Akut-Check speichert nichts.',
+    '„Mein Verlauf“ wird ausschließlich im Browser des eigenen Geräts gespeichert und nicht übertragen. Löschen jederzeit über „Verlauf löschen“.',
+    'Wer das entsperrte Gerät nutzt, kann den Verlauf sehen – nutze deine Gerätesperre.',
+    'Die Seite wird über GitHub Pages bereitgestellt; dabei verarbeitet GitHub technisch bedingt Zugriffsdaten wie die IP-Adresse.'])+
+  '<details class="card"><summary>Grundlagen</summary>'+ul([
+    'World Rugby: Concussion Guidance (August 2024)',
+    'Rugby Deutschland: Kopfsache (2024)',
+    'RFU: HEADCASE Essential Guide (September 2023)',
+    'Concussion in Sport Group: Concussion Recognition Tool 6 (2023)'])+
+  '<p>Zum Ausdrucken: <a href="'+CRT6_DE+'" target="_blank" rel="noopener">CRT6 deutsch (PDF, öffnet neues Fenster)</a></p>'+
+  '<p class="small">Wo sich Vorgaben unterscheiden, gilt die strengere.</p></details>';
+}
+
+/* ================= Router ================= */
+var TITLES={home:'Start',acute:'Akut-Check',result:'Ergebnis Akut-Check',setup:'Verlauf starten',dash:'Mein Verlauf',checkin:'Check-in',info:'Wissenswertes'};
+function render(hash,focus){
+  var parts=(hash||'home').split('/'), view=parts[0], html, title;
+  if(view==='acute'){
+    var n=Math.min(Math.max((parseInt(parts[1],10)||1)-1,0),STEPS.length-1);
+    if(!acute.started){resetAcute();n=0;if(parts[1]!=='1'){history.replaceState(null,'','#acute/1');}}
+    acute.step=n; html=viewAcute(n); title='Akut-Check '+(n+1)+'/'+STEPS.length+': '+STEPS[n].title;
+  } else if(view==='result'){
+    if(!acute.evaluated){view='home';}
+    html=view==='result'?viewAcuteResult():viewHome(); title=TITLES[view];
+  } else {
+    var map={home:viewHome,setup:viewSetup,dash:viewDash,checkin:viewCheckin,info:viewInfo};
+    if(!map[view]) view='home';
+    html=map[view](); title=TITLES[view];
+  }
+  app.innerHTML=html;
+  document.title=title+' · Gehirnerschütterung · SG DarmMaGie';
+  if(view==='acute') updateStep();
+  if(focus){
+    window.scrollTo(0,0);
+    var h=app.querySelector('h2[tabindex]');
+    if(h) h.focus({preventScroll:true});
+  }
+}
+function go(target){
+  if(location.hash.slice(1)===target) render(target,true);
+  else location.hash=target;
+}
+window.addEventListener('hashchange',function(){render(location.hash.slice(1),true);});
+
+/* ================= Events ================= */
+app.addEventListener('change',function(ev){
+  var el=ev.target;
+  if(el.dataset && el.dataset.g && acute[el.dataset.g]!==undefined){
+    acute[el.dataset.g][el.dataset.i]=el.checked; updateStep();
+  }
+  if(el.dataset && el.dataset.q!==undefined){acute.q[el.dataset.q]=el.value; updateStep();}
+  if(el.dataset && el.dataset.g==='rd' && el.checked){toast('Warnzeichen: sofort 112');}
+  if(el.id==='cdate'){
+    var st=load(); if(!st) return;
+    if(st.entries.some(function(e){return e.date===el.value;})) toast('Für dieses Datum gibt es schon einen Eintrag – er wird überschrieben');
+  }
+});
+app.addEventListener('click',function(ev){
+  var el=ev.target.closest('.info,[data-go],[data-act],[data-copy]'); if(!el) return;
+  if(el.classList.contains('info')){
+    var d=document.getElementById(el.getAttribute('aria-controls')); if(!d) return;
+    var open=el.getAttribute('aria-expanded')==='true';
+    el.setAttribute('aria-expanded',String(!open)); d.hidden=open; return;
+  }
+  if(el.dataset.copy){doCopy(el.dataset.copy);return;}
+  if(el.dataset.go){go(el.dataset.go);return;}
+  var a=el.dataset.act;
+  if(a==='startAcute'){resetAcute();go('acute/1');return;}
+  if(a==='next'){go('acute/'+(acute.step+2));return;}
+  if(a==='prev'){go('acute/'+acute.step);return;}
+  if(a==='evalAcute'){acute.evaluated=true;go('result');return;}
+  if(a==='startV'){
+    var inj=document.getElementById('inj').value, pr=(document.querySelector('input[name=pri]:checked')||{}).value||'none';
+    if(!inj||dayDiff(inj,todayISO())<0){toast('Bitte ein gültiges Datum wählen');document.getElementById('inj').focus();return;}
+    if(!save({injury:inj,priors:pr,entries:[]})){go('setup');return;}
+    go('dash');return;
+  }
+  if(a==='saveC'){
+    var st=load(); if(!st) return;
+    var date=document.getElementById('cdate').value;
+    if(!date||dayDiff(st.injury,date)<0||dayDiff(date,todayISO())<0){toast('Datum liegt außerhalb des Verlaufs');document.getElementById('cdate').focus();return;}
+    var s=SYMPTOMS.map(function(_,i){var r=document.querySelector('input[name=s'+i+']:checked');return r?+r.value:0;});
+    var red=Array.prototype.some.call(document.querySelectorAll('input[data-g=rd]'),function(x){return x.checked;});
+    var rr=document.querySelector('input[name=react]:checked');
+    var entry={date:date,s:s,red:red,react:rr?rr.value:'na',clear:document.getElementById('cclear').checked,work:document.getElementById('cwork').checked};
+    st.entries=st.entries.filter(function(e){return e.date!==date;});st.entries.push(entry);
+    if(!save(st)){toast('Speichern nicht möglich');return;}
+    go('dash'); toast(red?'Gespeichert. Warnzeichen: sofort 112':'Gespeichert');
+    return;
+  }
+  if(a==='wipe'){
+    if(confirm('Gesamten Verlauf auf diesem Gerät endgültig löschen?')){wipe();go('home');toast('Verlauf gelöscht');}
+  }
+});
+document.getElementById('skip').addEventListener('click',function(ev){
+  ev.preventDefault(); var h=app.querySelector('h2[tabindex]')||app; h.focus();
+});
+document.getElementById('foot').innerHTML='Kein Diagnoseinstrument – ersetzt keine ärztliche Untersuchung.<br>Notruf <a href="tel:112">112</a> · Ärztlicher Bereitschaftsdienst <a href="tel:116117">116117</a><br>SG DarmMaGie · '+VERSION;
+load();
+render(location.hash.slice(1)||'home',false);
+})();
+</script>
+</body>
+</html>
